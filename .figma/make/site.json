@@ -1,0 +1,10 @@
+{
+  "description": "Explore an Italian restaurant’s menu, dining spaces, hours, and gallery, then send reservation, event, or catering inquiries.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

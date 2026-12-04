@@ -1,0 +1,44 @@
+# Casa di Oliva — WordPress handoff
+
+This is a functional **Figma Make / React visual and interaction prototype**, not an installable WordPress theme. No native editable Figma frames were generated. “Casa di Oliva” is a replaceable concept name. The consultant will supply the final name, identity, artwork, copy, domain, and approved business details.
+
+## Pages and interactions
+
+| Route               | What to translate into WordPress                                                                                                                                                                                      |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                 | Food-led hero and two CTAs, practical strip, editorial story, signature dishes, event and catering features, four-photo gallery preview, visit block                                                                  |
+| `/about-us`         | Image-led introduction, story, craft and dining atmosphere; optional team content can be added once confirmed                                                                                                         |
+| `/menu`             | Sticky category anchors, 21 sample dishes, vegetarian and available-only toggles, filtered counts, reset and empty states, V legend, unavailable example                                                              |
+| `/banquet-facility` | Venue photography, seating/capacity/amenities content slots, illustrative floor plan, event gallery, expandable FAQs and dedicated event inquiry                                                                      |
+| `/gallery`          | 14 photographs grouped by Food, Interiors, Celebrations and Kitchen; filter and modal with captions, count, button/arrow-key navigation, Escape and focus restoration                                                 |
+| `/catering`         | Proposed service styles and occasions, three-step inquiry process, catering menu link and separate proposal request form                                                                                              |
+| `/contact-us`       | Editable contact details and conditional live links, placeholder map, general inquiry form                                                                                                                            |
+| `/visiting-hours`   | Seven-day lunch/dinner table, closed-day treatment, separate holiday notice, directions/parking/accessibility slots                                                                                                   |
+| `/online-booking`   | Three steps: preferences, contact details, review. Back preserves entries; past dates rejected; sample closed day and unavailable slot; local loading, error/retry, and success summary                               |
+| `/menu-kit`         | **Provisional interpretation:** downloadable menu/brochure library, not an ecommerce meal-kit store. Dine-in Menu, Catering Menu, Banquet Brochure. All three show “Document coming soon” until assets are configured |
+
+All forms validate locally. No storage, email, analytics or submission endpoint is attached to these flows. Use fictional data while testing. To see the submission-error state followed by a successful retry, add `?demo=error` to any of the four form URLs before entering the form. In booking, 6:30 pm is marked unavailable for demonstration; nearby sample slots are offered after selection. Monday is a sample closed day; the prototype does not publish actual availability. The privacy footer link opens a placeholder, not an approved policy.
+
+## Tokens and component inventory
+
+- **Palette:** ivory `#F7F3EA`, parchment `#EAE2D4`, olive `#263A2B`, charcoal `#24231F`, terracotta `#A4432F`, decorative bronze `#9A8058`, border `#D9D0C1`. Supporting colors include readable muted `#5D554B`, action hover `#843421`, and on-dark cream `#FFFAF0`. Bronze is ornamental, not body text.
+- **Typography:** Cormorant Garamond display (selective italic), Manrope interface/body. Desktop home hero up to 88 px, mobile approximately 44–48 px; section display up to 52 px, mobile 33–37 px. Body 16–17 px with 1.65 line-height. Treat local fonts and licensing/privacy review as a WordPress deployment decision.
+- **Layout:** 1200 px maximum content, twelve-track editorial grid, 24 px desktop gutters, 20 px phone side padding, 16 px mobile gutters. Core spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96 px; desktop sections usually 96 px and smallest mobile sections 54 px. Form controls are at least 48 px high, standalone tap targets at least 44 px, controls generally have 4–5 px radii. Motion is short and respects reduced motion.
+- **Shell:** Header, Brand, Footer, desktop disclosure groups, mobile drawer, skip link, contextual current-page styles.
+- **Blocks:** PageIntro (compact, image-led, centered, olive variants), SectionHeading, Photo, Button (primary, olive outline, light outline), TextLink, CTA, HoursTable, MapPlaceholder, SignatureDishes, MenuRow, GalleryGrid/GalleryLightbox, DocumentCard, banquet layout/FAQ and service cards.
+- **Forms:** FormField, InquiryForm (event, catering, general), BookingForm/BookingSummary; default, pending, invalid (linked summary and field messages), failed/retry, and local success states.
+- **Editorial empty states:** `src/app/EditorialStates.stories.tsx` shows the hidden testimonials slot. Do not publish it until approved, verifiable quotes and attribution are supplied. Optional team images/content are not shown. Gallery and document illustrations are placeholders, not photos of the actual business.
+
+## CMS mapping and asset replacement
+
+- `src/app/content.ts` is the prototype source for brand, contact, currency, navigation, hours, menu, gallery/alt text, document entries, banquet FAQ and service styles. Mirror site-wide values in WordPress settings/options; use one hours structure for practical strip, visit blocks, footer and dedicated page. Store IANA timezone and holiday exceptions separately. Use WordPress page fields or reusable blocks for page copy and editorial image sections.
+- Use repeatable menu entries with ordered categories, description, price, dietary markers, availability and optional media. Confirm all dishes, prices, currency, dietary claims and allergen copy. Confirm venue capacity, equipment, access, service styles, policies and all contact details before replacing placeholders. No live map/phone/email links are shown until configured.
+- `public/photos/` contains original generated editorial placeholders, saved locally as WebP: one hero and fourteen supporting images (including the gallery set). Replace with consultant-approved images, verify their usage rights and alt text, and retain responsive aspect ratios and crop intent. Replace the provisional favicon and botanical wordmark together with the brand settings.
+- Connect real document URLs, optional preview URLs and verified file metadata in the library. Keep honest empty states until files exist. Allow editors to upload accessible, clearly dated PDFs; maintain the equivalent HTML menu.
+
+## Production dependencies
+
+1. Have the consultant approve content, imagery, site settings, consent wording and legal/privacy copy. Publish a real privacy policy and update the placeholder link, then configure indexing, deployment and domain for the production site.
+2. Replace demo inquiries with distinct WordPress submissions for events, catering and general contact. Set up server validation, anti-spam, delivery/recipient routing, privacy and retention rules, and real success/error messaging. An event inquiry is not a confirmed reservation.
+3. Choose a booking workflow. For request-based booking, send to a staff-managed workflow and keep the request language until a separate confirmation is issued. For confirmed availability, replace the form’s sample slot/review/submission path with a confirmed provider’s accessible embed or API integration; preserve the visual hierarchy and validate times, party size and capacity at the venue timezone. The provider must support slot freshness, atomic confirmation/double-booking prevention, hours/holiday exceptions, notifications and recovery from unavailable slots or outages. If dates, capacity, timezone, or provider are unconfirmed, do not claim real-time or instant booking.
+4. In WordPress, retest the templates on target devices and with keyboard/screen readers after real copy and assets are supplied. Recheck contrast on replacement photos, forms and any provider embeds. No carts, checkout, ordering, accounts, payment collection, or proposal terms belong on the public website.
